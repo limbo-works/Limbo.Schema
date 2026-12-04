@@ -1,4 +1,5 @@
 ﻿using Limbo.Schema.Models.Actions;
+using Limbo.Schema.Models.Media;
 using Newtonsoft.Json;
 
 namespace Limbo.Schema.Models;
@@ -7,7 +8,7 @@ namespace Limbo.Schema.Models;
 /// The most generic type of item.
 /// </summary>
 /// <see href="https://schema.org/Thing"/>
-public abstract class SchemaThing : SchemaObject {
+public abstract class SchemaThing : SchemaObject, ITopic {
 
     #region Properties
 
@@ -40,6 +41,9 @@ public abstract class SchemaThing : SchemaObject {
 
     [JsonProperty("mainEntityOfPage", NullValueHandling = NullValueHandling.Ignore)]
     public IMainEntity? MainEntityOfPage { get; set; }
+
+    [JsonProperty("image", NullValueHandling = NullValueHandling.Ignore)]
+    public IImage? Image { get; set; }
 
     #endregion
 
