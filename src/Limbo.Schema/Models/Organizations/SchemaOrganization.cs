@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Limbo.Schema.Json;
 using Limbo.Schema.Models.Addresses;
+using Limbo.Schema.Models.Places;
 using Newtonsoft.Json;
 
 namespace Limbo.Schema.Models.Organizations;
@@ -34,6 +35,17 @@ public class SchemaOrganization : SchemaThing, IOrganization {
     [JsonConverter(typeof(SchemaJsonConverter))]
     [JsonProperty("department")]
     public SchemaOrganizationList Departments { get; set; } = [];
+    [JsonProperty("vatID", NullValueHandling = NullValueHandling.Ignore)]
+    public string? VatId { get; set; }
+
+    [JsonProperty("telephone", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Telephone { get; set; }
+
+    [JsonProperty("email", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Email { get; set; }
+
+    [JsonProperty("location")]
+    public SchemaPlaceList Locations { get; set; } = [];
 
     #endregion
 
@@ -65,6 +77,7 @@ public class SchemaOrganization : SchemaThing, IOrganization {
         return Departments.Count > 0;
     }
 
+    public bool ShouldSerializeLocations() => ShouldSerialize(Locations);
     #endregion
 
     #region Static methods
