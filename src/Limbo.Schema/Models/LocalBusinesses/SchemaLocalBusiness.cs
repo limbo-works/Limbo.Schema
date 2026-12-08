@@ -40,6 +40,33 @@ public class SchemaLocalBusiness : SchemaThing, IOrganization, IPlaceProperties 
     [JsonProperty("containsPlace")]
     public SchemaPlaceList ContainsPlaces { get; set; } = [];
 
+    [JsonProperty("currenciesAccepted")]
+    public SchemaTextList CurrenciesAccepted { get; set; } = [];
+
+    [JsonProperty("openingHours")]
+    public SchemaTextList OpeningHours { get; set; } = [];
+
+    [JsonProperty("openingHoursSpecification")]
+    public SchemaList<SchemaOpeningHoursSpecification> OpeningHoursSpecifications { get; set; } = [];
+
+    [JsonProperty("paymentAccepted")]
+    public SchemaTextList PaymentAccepted { get; set; } = [];
+
+    [JsonProperty("priceRange", NullValueHandling = NullValueHandling.Ignore)]
+    public string? PriceRange { get; set; }
+
+    [JsonProperty("telephone", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Telephone { get; set; }
+
+    [JsonProperty("email", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Email { get; set; }
+
+    [JsonProperty("vatID", NullValueHandling = NullValueHandling.Ignore)]
+    public string? VatId { get; set; }
+
+    [JsonProperty("location")]
+    public SchemaPlaceList Locations { get; set; } = [];
+
     #endregion
 
     #region Constructors
@@ -47,6 +74,20 @@ public class SchemaLocalBusiness : SchemaThing, IOrganization, IPlaceProperties 
     public SchemaLocalBusiness() : base(Type) { }
 
     public SchemaLocalBusiness(string type) : base(type) { }
+
+    #endregion
+
+    #region Member methods
+
+    public bool ShouldSerializeCurrenciesAccepted() => ShouldSerialize(CurrenciesAccepted);
+
+    public bool ShouldSerializeOpeningHours() => ShouldSerialize(OpeningHours);
+
+    public bool ShouldSerializeOpeningHoursSpecifications() => ShouldSerialize(OpeningHoursSpecifications);
+
+    public bool ShouldSerializePaymentAccepted() => ShouldSerialize(PaymentAccepted);
+
+    public bool ShouldSerializeLocations() => ShouldSerialize(Locations);
 
     #endregion
 
