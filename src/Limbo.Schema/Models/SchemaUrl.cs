@@ -9,7 +9,7 @@ namespace Limbo.Schema.Models;
 /// <see>
 ///     <cref>https://schema.org/URL</cref>
 /// </see>
-public class SchemaUrl : SchemaDataType, IAddress, IKeyword, IPartOf, ITarget, IMainEntity, ITopic, IImage {
+public class SchemaUrl : SchemaDataType, IAddress, IKeyword, IPartOf, ITarget, IMainEntity, ITopic, IImage, IDefinedTermSet {
 
     public SchemaUrl() { }
 
