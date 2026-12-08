@@ -19,6 +19,9 @@ public class SchemaMediaObject : SchemaCreativeWork, ICaption {
     [JsonProperty("height", NullValueHandling = NullValueHandling.Ignore)]
     public int? Height { get; set; }
 
+    [JsonProperty("contentUrl", NullValueHandling = NullValueHandling.Ignore)]
+    public SchemaUrl? ContentUrl { get; set; }
+
     #endregion
 
     #region Constructors

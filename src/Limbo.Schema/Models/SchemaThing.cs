@@ -42,9 +42,20 @@ public abstract class SchemaThing : SchemaObject, ITopic {
     [JsonProperty("mainEntityOfPage", NullValueHandling = NullValueHandling.Ignore)]
     public IMainEntity? MainEntityOfPage { get; set; }
 
-    [JsonProperty("image", NullValueHandling = NullValueHandling.Ignore)]
-    public IImage? Image { get; set; }
+    [JsonProperty("image")]
+    public SchemaList<IImage> Images { get; } = [];
 
+    [JsonIgnore]
+    public IImage? Image {
+        get => Images.Count > 0 ? Images[0] : null;
+        set {
+            Images.Clear();
+
+            if (value is not null) {
+                Images.Add(value);
+            }
+        }
+    }
     #endregion
 
     #region Constructors
@@ -64,6 +75,8 @@ public abstract class SchemaThing : SchemaObject, ITopic {
     public bool ShouldSerializePotentialActions() => ShouldSerialize(PotentialActions);
 
     public bool ShouldSerializeAlternateNames() => ShouldSerialize(AlternateNames);
+
+    public bool ShouldSerializeImages() => ShouldSerialize(Images);
 
     #endregion
 
