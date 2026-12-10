@@ -26,4 +26,10 @@ public static class SchemaMediaExtensions {
         return thing;
     }
 
+    public static T WithContentUrl<T>(this T thing, string? value) where T : SchemaMediaObject {
+        if (string.IsNullOrWhiteSpace(value)) return thing;
+        thing.ContentUrl = new SchemaUrl(value);
+        return thing;
+    }
+
 }

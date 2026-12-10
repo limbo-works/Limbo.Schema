@@ -6,7 +6,7 @@ using Limbo.Schema.Models.Media;
 
 namespace Limbo.Schema.Models;
 
-public class SchemaText : SchemaDataType, IAddress, ICaption, IKeyword, ILanguage {
+public class SchemaText : SchemaDataType, IAddress, ICaption, IKeyword, ILanguage, ITopic, IItemListElement {
 
     public SchemaText() { }
 

@@ -13,6 +13,8 @@ public class SchemaNewsArticle : SchemaArticle {
     /// </summary>
     public SchemaNewsArticle() : base(Type) { }
 
+    protected SchemaNewsArticle(string type) : base(type) { }
+
     /// <summary>
     /// Creates a new <see cref="SchemaNewsArticle"/> instance.
     /// </summary>
