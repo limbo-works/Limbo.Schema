@@ -8,7 +8,7 @@ namespace Limbo.Schema.Models;
 /// The most generic type of item.
 /// </summary>
 /// <see href="https://schema.org/Thing"/>
-public abstract class SchemaThing : SchemaObject, ITopic, IItemListElement {
+public abstract class SchemaThing : SchemaObject, ITopic, IItemListElement, IMainEntity {
 
     #region Properties
 

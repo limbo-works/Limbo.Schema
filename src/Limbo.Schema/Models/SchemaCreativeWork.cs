@@ -57,7 +57,7 @@ public class SchemaCreativeWork : SchemaThing, IPartOf, IHasKeywords, IMainEntit
     public string? Abstract { get; set; }
 
     [JsonProperty("mainEntity", NullValueHandling = NullValueHandling.Ignore)]
-    public SchemaThing? MainEntity { get; set; }
+    public IMainEntity? MainEntity { get; set; }
 
     [JsonProperty("about")]
     public SchemaList<SchemaThing> About { get; set; } = [];
