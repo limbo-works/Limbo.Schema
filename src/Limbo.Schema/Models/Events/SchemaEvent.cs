@@ -1,8 +1,6 @@
-﻿using System.Runtime.Serialization;
 using Limbo.Schema.Models.Keywords;
 using Limbo.Schema.Models.Languages;
 using Newtonsoft.Json;
-using Newtonsoft.Json.Converters;
 
 namespace Limbo.Schema.Models.Events;
 
@@ -27,12 +25,6 @@ public class SchemaEvent : SchemaThing, IHasKeywords {
     /// </summary>
     [JsonProperty("endDate", NullValueHandling = NullValueHandling.Ignore)]
     public IDate? EndDate { get; set; }
-
-    [JsonProperty("eventStatus", NullValueHandling = NullValueHandling.Ignore)]
-    public SchemaEventStatus? EventStatus { get; set; }
-
-    [JsonProperty("eventAttendanceMode", NullValueHandling = NullValueHandling.Ignore)]
-    public SchemaEventAttendanceMode? EventAttendanceMode { get; set; }
 
     /// <summary>
     /// The location of, for example, where an event is happening, where an organization is located, or where an action takes place.
@@ -85,39 +77,5 @@ public class SchemaEvent : SchemaThing, IHasKeywords {
     }
 
     #endregion
-
-}
-
-[JsonConverter(typeof(StringEnumConverter))]
-public enum SchemaEventStatus {
-
-    [EnumMember(Value = "https://schema.org/EventScheduled")]
-    EventScheduled,
-
-    [EnumMember(Value = "https://schema.org/EventCancelled")]
-    EventCancelled,
-
-    [EnumMember(Value = "https://schema.org/EventPostponed")]
-    EventPostponed,
-
-    [EnumMember(Value = "https://schema.org/EventRescheduled")]
-    EventRescheduled,
-
-    [EnumMember(Value = "https://schema.org/EventMovedOnline")]
-    EventMovedOnline
-
-}
-
-[JsonConverter(typeof(StringEnumConverter))]
-public enum SchemaEventAttendanceMode {
-
-    [EnumMember(Value = "https://schema.org/OfflineEventAttendanceMode")]
-    OfflineEventAttendanceMode,
-
-    [EnumMember(Value = "https://schema.org/OnlineEventAttendanceMode")]
-    OnlineEventAttendanceMode,
-
-    [EnumMember(Value = "https://schema.org/MixedEventAttendanceMode")]
-    MixedEventAttendanceMode
 
 }

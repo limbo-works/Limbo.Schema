@@ -8,7 +8,7 @@ namespace Limbo.Schema.Models;
 /// The most generic type of item.
 /// </summary>
 /// <see href="https://schema.org/Thing"/>
-public abstract class SchemaThing : SchemaObject, ITopic, IItemListElement, IMainEntity {
+public abstract class SchemaThing : SchemaObject, ITopic {
 
     #region Properties
 
@@ -30,6 +30,9 @@ public abstract class SchemaThing : SchemaObject, ITopic, IItemListElement, IMai
     [JsonProperty("description", Order = -596, NullValueHandling = NullValueHandling.Ignore)]
     public string? Description { get; set; }
 
+    [JsonProperty("image", NullValueHandling = NullValueHandling.Ignore)]
+    public IImage? Image { get; set; }
+
     [JsonProperty("identifier")]
     public SchemaIdentifierList Identifiers { get; set; } = [];
 
@@ -42,20 +45,6 @@ public abstract class SchemaThing : SchemaObject, ITopic, IItemListElement, IMai
     [JsonProperty("mainEntityOfPage", NullValueHandling = NullValueHandling.Ignore)]
     public IMainEntity? MainEntityOfPage { get; set; }
 
-    [JsonProperty("image")]
-    public SchemaList<IImage> Images { get; } = [];
-
-    [JsonIgnore]
-    public IImage? Image {
-        get => Images.Count > 0 ? Images[0] : null;
-        set {
-            Images.Clear();
-
-            if (value is not null) {
-                Images.Add(value);
-            }
-        }
-    }
     #endregion
 
     #region Constructors
@@ -75,8 +64,6 @@ public abstract class SchemaThing : SchemaObject, ITopic, IItemListElement, IMai
     public bool ShouldSerializePotentialActions() => ShouldSerialize(PotentialActions);
 
     public bool ShouldSerializeAlternateNames() => ShouldSerialize(AlternateNames);
-
-    public bool ShouldSerializeImages() => ShouldSerialize(Images);
 
     #endregion
 

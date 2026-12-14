@@ -1,6 +1,7 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Limbo.Schema.Models.Media;
 using Limbo.Schema.Models.Organizations;
+using Limbo.Schema.Models.Places;
 using Newtonsoft.Json;
 
 namespace Limbo.Schema.Models.Sites;
@@ -16,11 +17,23 @@ public class SiteOrganization : SchemaOrganization {
     [JsonProperty("taxID", NullValueHandling = NullValueHandling.Ignore)]
     public string? TaxId { get; set; }
 
+    [JsonProperty("telephone", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Telephone { get; set; }
 
+    [JsonProperty("email", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Email { get; set; }
+
+    [JsonProperty("location")]
+    public SchemaPlaceList Locations { get; } = new();
+
+    public bool ShouldSerializeLocations() => Locations.Count > 0;
 }
 
 public class SitePage : SchemaCreativeWork {
     public SitePage(string type = "WebPage") : base(type) { }
+
+    [JsonProperty("mainEntity", NullValueHandling = NullValueHandling.Ignore)]
+    public SchemaReference? MainEntity { get; set; }
 
     [JsonProperty("breadcrumb", NullValueHandling = NullValueHandling.Ignore)]
     public SchemaReference? Breadcrumb { get; set; }

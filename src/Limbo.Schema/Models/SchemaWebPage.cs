@@ -8,8 +8,6 @@ public class SchemaWebPage : SchemaCreativeWork {
 
     public SchemaWebPage() : base(Type) { }
 
-    protected SchemaWebPage(string type) : base(type) { }
-
     #endregion
 
     #region Static methods
@@ -19,35 +17,5 @@ public class SchemaWebPage : SchemaCreativeWork {
     }
 
     #endregion
-
-}
-
-public class SchemaCollectionPage : SchemaWebPage {
-
-    public new const string Type = "CollectionPage";
-
-    public SchemaCollectionPage() : base(Type) { }
-
-    public static new SchemaCollectionPage Create() => new();
-
-}
-
-public class SchemaSearchResultsPage : SchemaWebPage {
-
-    public new const string Type = "SearchResultsPage";
-
-    public SchemaSearchResultsPage() : base(Type) { }
-
-    public static new SchemaSearchResultsPage Create() => new();
-
-}
-
-public class SchemaProfilePage : SchemaWebPage {
-
-    public new const string Type = "ProfilePage";
-
-    public SchemaProfilePage() : base(Type) { }
-
-    public static new SchemaProfilePage Create() => new();
 
 }

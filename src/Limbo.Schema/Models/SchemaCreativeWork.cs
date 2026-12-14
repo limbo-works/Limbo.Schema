@@ -1,7 +1,6 @@
-﻿using Limbo.Schema.Models.Authors;
+using Limbo.Schema.Models.Authors;
 using Limbo.Schema.Models.Keywords;
 using Limbo.Schema.Models.Languages;
-using Limbo.Schema.Models.Media;
 using Limbo.Schema.Models.Publishers;
 using Newtonsoft.Json;
 
@@ -26,7 +25,7 @@ public class SchemaCreativeWork : SchemaThing, IPartOf, IHasKeywords, IMainEntit
     [JsonProperty("expires", NullValueHandling = NullValueHandling.Ignore)]
     public IDate? Expires { get; set; }
 
-    [JsonProperty("author")]
+    [JsonProperty("authors")]
     public SchemaAuthorList Authors { get; set; } = [];
 
     [JsonProperty("creator")]
@@ -50,27 +49,6 @@ public class SchemaCreativeWork : SchemaThing, IPartOf, IHasKeywords, IMainEntit
     [JsonProperty("isPartOf")]
     public SchemaList<IPartOf> IsPartOf { get; set; } = [];
 
-    [JsonProperty("alternativeHeadline", NullValueHandling = NullValueHandling.Ignore)]
-    public string? AlternativeHeadline { get; set; }
-
-    [JsonProperty("abstract", NullValueHandling = NullValueHandling.Ignore)]
-    public string? Abstract { get; set; }
-
-    [JsonProperty("mainEntity", NullValueHandling = NullValueHandling.Ignore)]
-    public IMainEntity? MainEntity { get; set; }
-
-    [JsonProperty("about")]
-    public SchemaList<SchemaThing> About { get; set; } = [];
-
-    [JsonProperty("mentions")]
-    public SchemaList<SchemaThing> Mentions { get; set; } = [];
-
-    [JsonProperty("hasPart")]
-    public SchemaList<SchemaCreativeWork> HasPart { get; set; } = [];
-
-    [JsonProperty("encoding")]
-    public SchemaList<SchemaMediaObject> Encodings { get; set; } = [];
-
     #endregion
 
     #region Constructors
@@ -93,16 +71,9 @@ public class SchemaCreativeWork : SchemaThing, IPartOf, IHasKeywords, IMainEntit
 
     public bool ShouldSerializeInLanguages() => ShouldSerialize(InLanguages);
 
-    public bool ShouldSerializeAbout() => ShouldSerialize(About);
-
-    public bool ShouldSerializeMentions() => ShouldSerialize(Mentions);
-
-    public bool ShouldSerializeHasPart() => ShouldSerialize(HasPart);
-
-    public bool ShouldSerializeEncodings() => ShouldSerialize(Encodings);
+    public bool ShouldSerializeIsPartOf() => ShouldSerialize(IsPartOf);
 
     public bool ShouldSerializeKeywords() => ShouldSerialize(Keywords);
-    public bool ShouldSerializeIsPartOf() => ShouldSerialize(IsPartOf);
 
     #endregion
 

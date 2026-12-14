@@ -1,17 +1,10 @@
-﻿using Limbo.Schema.Models.Keywords;
-using Newtonsoft.Json;
+﻿namespace Limbo.Schema.Models;
 
-namespace Limbo.Schema.Models;
-
-public class SchemaDefinedTerm : SchemaThing, IKeyword {
+/// <summary>A word, name, acronym, or phrase with a formal definition.</summary>
+/// <see href="https://schema.org/DefinedTerm"/>
+public class SchemaDefinedTerm : SchemaThing {
 
     public new const string Type = "DefinedTerm";
-
-    [JsonProperty("termCode", NullValueHandling = NullValueHandling.Ignore)]
-    public string? TermCode { get; set; }
-
-    [JsonProperty("inDefinedTermSet", NullValueHandling = NullValueHandling.Ignore)]
-    public IDefinedTermSet? InDefinedTermSet { get; set; }
 
     public SchemaDefinedTerm() : base(Type) { }
 

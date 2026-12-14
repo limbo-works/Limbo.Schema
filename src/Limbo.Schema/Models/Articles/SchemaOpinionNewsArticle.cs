@@ -1,11 +1,14 @@
 ﻿namespace Limbo.Schema.Models.Articles;
 
+/// <see href="https://schema.org/OpinionNewsArticle"/>
 public class SchemaOpinionNewsArticle : SchemaNewsArticle {
 
     public new const string Type = "OpinionNewsArticle";
 
     public SchemaOpinionNewsArticle() : base(Type) { }
 
-    public static new SchemaOpinionNewsArticle Create() => new();
+    public static new SchemaOpinionNewsArticle Create() {
+        return new SchemaOpinionNewsArticle();
+    }
 
 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using Limbo.Schema.Models;
 using Newtonsoft.Json;
@@ -28,12 +28,12 @@ public class SchemaJsonConverter : JsonConverter {
         }
 
         if (value is SchemaDate date) {
-            writer.WriteValue(JToken.FromObject(date.Value));
+            JToken.FromObject(date.Value).WriteTo(writer);
             return;
         }
 
         if (value is SchemaDateTime dateTime) {
-            writer.WriteValue(JToken.FromObject(dateTime.Value));
+            JToken.FromObject(dateTime.Value).WriteTo(writer);
             return;
         }
 
