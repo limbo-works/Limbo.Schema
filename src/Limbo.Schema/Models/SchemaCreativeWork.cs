@@ -25,7 +25,7 @@ public class SchemaCreativeWork : SchemaThing, IPartOf, IHasKeywords, IMainEntit
     [JsonProperty("expires", NullValueHandling = NullValueHandling.Ignore)]
     public IDate? Expires { get; set; }
 
-    [JsonProperty("authors")]
+    [JsonProperty("author")]
     public SchemaAuthorList Authors { get; set; } = [];
 
     [JsonProperty("creator")]
