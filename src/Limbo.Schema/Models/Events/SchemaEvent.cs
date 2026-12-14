@@ -1,4 +1,4 @@
-﻿using Limbo.Schema.Models.Keywords;
+using Limbo.Schema.Models.Keywords;
 using Limbo.Schema.Models.Languages;
 using Newtonsoft.Json;
 
@@ -64,7 +64,7 @@ public class SchemaEvent : SchemaThing, IHasKeywords {
         return InLanguages.Count > 0;
     }
 
-    public bool ShouldSerializeInKeywords() {
+    public bool ShouldSerializeKeywords() {
         return Keywords.Count > 0;
     }
 

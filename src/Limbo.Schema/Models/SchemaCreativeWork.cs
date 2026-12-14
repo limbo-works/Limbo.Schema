@@ -1,4 +1,4 @@
-﻿using Limbo.Schema.Models.Authors;
+using Limbo.Schema.Models.Authors;
 using Limbo.Schema.Models.Keywords;
 using Limbo.Schema.Models.Languages;
 using Limbo.Schema.Models.Publishers;
@@ -25,7 +25,7 @@ public class SchemaCreativeWork : SchemaThing, IPartOf, IHasKeywords, IMainEntit
     [JsonProperty("expires", NullValueHandling = NullValueHandling.Ignore)]
     public IDate? Expires { get; set; }
 
-    [JsonProperty("authors")]
+    [JsonProperty("author")]
     public SchemaAuthorList Authors { get; set; } = [];
 
     [JsonProperty("creator")]
@@ -70,6 +70,8 @@ public class SchemaCreativeWork : SchemaThing, IPartOf, IHasKeywords, IMainEntit
     public bool ShouldSerializeEditors() => ShouldSerialize(Editors);
 
     public bool ShouldSerializeInLanguages() => ShouldSerialize(InLanguages);
+
+    public bool ShouldSerializeIsPartOf() => ShouldSerialize(IsPartOf);
 
     public bool ShouldSerializeKeywords() => ShouldSerialize(Keywords);
 
