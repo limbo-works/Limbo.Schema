@@ -8,10 +8,7 @@ namespace Limbo.Schema.Models;
 /// <summary>
 /// A date value in ISO 8601 date format.
 /// </summary>
-/// <see>
-///     <cref>https://schema.org/Date</cref>
-/// </see>
-
+/// <see href="https://schema.org/Date"/>
 [JsonConverter(typeof(SchemaJsonConverter))]
 public class SchemaDate : IDate {
 

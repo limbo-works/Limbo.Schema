@@ -8,9 +8,7 @@ namespace Limbo.Schema.Models;
 /// <summary>
 /// A combination of date and time of day.
 /// </summary>
-/// <see>
-///     <cref>https://schema.org/DateTime</cref>
-/// </see>
+/// <see href="https://schema.org/DateTime"/>
 [JsonConverter(typeof(SchemaJsonConverter))]
 public class SchemaDateTime : IDate {
 

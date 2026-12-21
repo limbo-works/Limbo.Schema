@@ -4,6 +4,10 @@ using Newtonsoft.Json;
 
 namespace Limbo.Schema.Models.People;
 
+/// <summary>
+/// A person (alive, dead, undead, or fictional).
+/// </summary>
+/// <see href="https://schema.org/Person"/>
 public class SchemaPerson : SchemaThing, IAuthor {
 
     public new const string Type = "Person";

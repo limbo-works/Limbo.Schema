@@ -2,6 +2,10 @@
 
 namespace Limbo.Schema.Models;
 
+/// <summary>
+/// A set of defined terms, e.g. a set of categories, a classification scheme, a glossary or a dictionary.
+/// </summary>
+/// <see href="https://schema.org/DefinedTermSet"/>
 public class SchemaDefinedTermSet : SchemaCreativeWork, IDefinedTermSet {
 
     public new const string Type = "DefinedTermSet";

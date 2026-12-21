@@ -2,6 +2,12 @@
 
 namespace Limbo.Schema.Models;
 
+/// <summary>
+/// A list of URLs, e.g. for <c>sameAs</c> and <c>significantLink</c>. A single URL is written as a string rather than
+/// an array.
+/// </summary>
+/// <see cref="SchemaUrl"/>
+/// <see href="https://schema.org/URL"/>
 public class SchemaUrlList : SchemaList<SchemaUrl> {
 
     public SchemaUrlList() { }

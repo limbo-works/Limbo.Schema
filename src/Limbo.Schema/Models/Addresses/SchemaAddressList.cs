@@ -2,6 +2,11 @@
 
 namespace Limbo.Schema.Models.Addresses;
 
+/// <summary>
+/// A list of addresses for the <c>address</c> property. A single address is written as a value rather than an array.
+/// </summary>
+/// <see cref="IAddress"/>
+/// <see href="https://schema.org/address"/>
 public class SchemaAddressList : SchemaList<IAddress> {
 
     public SchemaAddressList() { }

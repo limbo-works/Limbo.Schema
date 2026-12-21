@@ -5,6 +5,10 @@ using Newtonsoft.Json;
 
 namespace Limbo.Schema.Models;
 
+/// <summary>
+/// The opening hours of a place or business on one or more days of the week.
+/// </summary>
+/// <see href="https://schema.org/OpeningHoursSpecification"/>
 public class SchemaOpeningHoursSpecification {
 
     [JsonProperty("@type")]

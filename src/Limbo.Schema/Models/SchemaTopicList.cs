@@ -2,7 +2,12 @@
 
 namespace Limbo.Schema.Models;
 
-/// <summary>Topics represented as text, URLs, or structured things.</summary>
+/// <summary>
+/// A list of topics as text, URLs or structured things, e.g. for <c>knowsAbout</c>. A single topic is written as a
+/// value rather than an array.
+/// </summary>
+/// <see cref="ITopic"/>
+/// <see href="https://schema.org/knowsAbout"/>
 public class SchemaTopicList : SchemaList<ITopic> {
 
     public SchemaTopicList() { }

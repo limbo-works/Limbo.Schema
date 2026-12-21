@@ -2,6 +2,12 @@
 
 namespace Limbo.Schema.Models;
 
+/// <summary>
+/// An identifier written as a <c>PropertyValue</c>, e.g. an ORCID, DOI or VAT number, for the <c>identifier</c>
+/// property.
+/// </summary>
+/// <see href="https://schema.org/PropertyValue"/>
+/// <see href="https://schema.org/identifier"/>
 public class SchemaIdentifier {
 
     [JsonProperty("@type")]

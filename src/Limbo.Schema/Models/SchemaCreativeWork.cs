@@ -6,6 +6,10 @@ using Newtonsoft.Json;
 
 namespace Limbo.Schema.Models;
 
+/// <summary>
+/// The most generic kind of creative work, including books, movies, photographs, software programs, etc.
+/// </summary>
+/// <see href="https://schema.org/CreativeWork"/>
 public class SchemaCreativeWork : SchemaThing, IPartOf, IHasKeywords, IMainEntity {
 
     #region Properties

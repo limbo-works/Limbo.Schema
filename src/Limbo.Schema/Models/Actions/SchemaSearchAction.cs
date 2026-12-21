@@ -5,9 +5,7 @@ namespace Limbo.Schema.Models.Actions;
 /// <summary>
 /// Class representing the act of searching for an object.
 /// </summary>
-/// <see>
-///     <cref>https://schema.org/SearchAction</cref>
-/// </see>
+/// <see href="https://schema.org/SearchAction"/>
 public class SchemaSearchAction : SchemaAction {
 
     public new const string Type = "SearchAction";

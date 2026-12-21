@@ -2,6 +2,10 @@
 
 namespace Limbo.Schema.Models;
 
+/// <summary>
+/// A book.
+/// </summary>
+/// <see href="https://schema.org/Book"/>
 public class SchemaBook : SchemaCreativeWork {
 
     public new const string Type = "Book";

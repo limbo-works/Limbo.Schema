@@ -2,6 +2,11 @@
 
 namespace Limbo.Schema.Models;
 
+/// <summary>
+/// A list of text values, e.g. for <c>alternateName</c>. A single value is written as a string rather than an array.
+/// </summary>
+/// <see cref="SchemaText"/>
+/// <see href="https://schema.org/Text"/>
 public class SchemaTextList : SchemaList<SchemaText> {
 
     public SchemaTextList() { }

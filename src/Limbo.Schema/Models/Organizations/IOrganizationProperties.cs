@@ -6,6 +6,10 @@ using Newtonsoft.Json;
 
 namespace Limbo.Schema.Models.Organizations;
 
+/// <summary>
+/// Interface describing the common properties of an organization, such as logo, address and contact points.
+/// </summary>
+/// <see href="https://schema.org/Organization"/>
 public interface IOrganizationProperties : IOrganization {
 
     [JsonProperty("logo", NullValueHandling = NullValueHandling.Ignore)]

@@ -6,6 +6,10 @@ using Limbo.Schema.Models.Media;
 
 namespace Limbo.Schema.Models;
 
+/// <summary>
+/// A text value, written as a plain JSON string.
+/// </summary>
+/// <see href="https://schema.org/Text"/>
 public class SchemaText : SchemaDataType, IAddress, ICaption, IKeyword, ILanguage, ITopic {
 
     public SchemaText() { }
