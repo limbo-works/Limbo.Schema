@@ -6,7 +6,7 @@ using Newtonsoft.Json;
 
 namespace Limbo.Schema.Models;
 
-public class SchemaReference : IAuthor, IOrganizer, IPartOf, IPublisher, IMainEntity, IOrganization {
+public class SchemaReference : IAuthor, IOrganizer, IPartOf, IPublisher, IMainEntity, IOrganization, IDefinedTermSet {
 
     [JsonProperty("@id")]
     public required string Id { get; set; }

@@ -11,8 +11,11 @@ public sealed class ContentPage(string type) : SitePage(type) {
 }
 
 public sealed class TopicTerm : SchemaDefinedTerm {
-    [JsonProperty("inDefinedTermSet", NullValueHandling = NullValueHandling.Ignore)]
-    public SchemaReference? TermSet { get; set; }
+    // Alias kept for existing callers; the value is serialized by SchemaDefinedTerm.InDefinedTermSet.
+    [JsonIgnore] public SchemaReference? TermSet {
+        get => InDefinedTermSet as SchemaReference;
+        set => InDefinedTermSet = value;
+    }
 }
 
 public sealed class TermSet() : SchemaThing("DefinedTermSet") { }
@@ -60,7 +63,23 @@ public sealed class PublicEvent : SchemaEvent {
 
 public sealed class OnlineLocation() : SchemaThing("VirtualLocation"), ILocation { }
 
-public sealed class SourceDate : SchemaDataType, IDate {
+/// <summary>
+/// A date or date-time already formatted by the source system, written as given. Accepts ISO 8601 with reduced
+/// precision as schema.org allows: <c>2024</c>, <c>2024-05</c>, <c>2024-05-17</c> or a full date-time with offset.
+/// </summary>
+public sealed partial class SourceDate : SchemaDataType, IDate {
+
+    /// <exception cref="System.ArgumentException">The value is not an ISO 8601 date or date-time.</exception>
     [System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
-    public SourceDate(string value) : base(value) { }
+    public SourceDate(string value) : base(Validate(value)) { }
+
+    private static string Validate(string value) {
+        if (value is null || !Iso8601Regex().IsMatch(value)) {
+            throw new System.ArgumentException($"'{value}' is not an ISO 8601 date or date-time.", nameof(value));
+        }
+        return value;
+    }
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"^\d{4}(-\d{2}(-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})?)?)?)?$")]
+    private static partial System.Text.RegularExpressions.Regex Iso8601Regex();
 }

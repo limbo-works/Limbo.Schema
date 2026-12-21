@@ -1,4 +1,5 @@
-﻿using Limbo.Schema.Json;
+﻿using System.Diagnostics.CodeAnalysis;
+using Limbo.Schema.Json;
 using Newtonsoft.Json;
 
 namespace Limbo.Schema.Models;
@@ -10,6 +11,7 @@ public abstract class SchemaDataType {
 
     protected SchemaDataType() { }
 
+    [SetsRequiredMembers]
     protected SchemaDataType(string value) {
         Value = value;
     }
