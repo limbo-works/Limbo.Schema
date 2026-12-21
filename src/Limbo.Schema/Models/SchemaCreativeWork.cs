@@ -28,6 +28,9 @@ public class SchemaCreativeWork : SchemaThing, IPartOf, IHasKeywords, IMainEntit
     [JsonProperty("author")]
     public SchemaAuthorList Authors { get; set; } = [];
 
+    [JsonProperty("contributor")]
+    public SchemaAuthorList Contributors { get; set; } = [];
+
     [JsonProperty("creator")]
     public SchemaPublisherList Creators { get; set; } = [];
 
@@ -62,6 +65,8 @@ public class SchemaCreativeWork : SchemaThing, IPartOf, IHasKeywords, IMainEntit
     #region Member methods
 
     public bool ShouldSerializeAuthors() => ShouldSerialize(Authors);
+
+    public bool ShouldSerializeContributors() => ShouldSerialize(Contributors);
 
     public bool ShouldSerializePublishers() => ShouldSerialize(Publishers);
 

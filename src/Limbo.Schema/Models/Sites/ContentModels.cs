@@ -1,8 +1,6 @@
 using System.Collections.Generic;
 using Limbo.Schema.Models.Events;
 using Limbo.Schema.Models.Media;
-using Limbo.Schema.Models.Organizations;
-using Limbo.Schema.Models.People;
 using Newtonsoft.Json;
 
 namespace Limbo.Schema.Models.Sites;
@@ -52,17 +50,6 @@ public sealed class Download : SchemaMediaObject {
 public sealed class Journal() : SchemaCreativeWork("Periodical") {
     [JsonProperty("issn")] public required string Issn { get; init; }
 }
-
-public class SchemaProject(string type = "Project") : SchemaOrganization(type) {
-    [JsonProperty("member")] public List<SchemaPerson> Members { get; } = [];
-    [JsonProperty("funder")] public List<SchemaOrganization> Funders { get; } = [];
-    [JsonProperty("keywords")] public List<string> Topics { get; } = [];
-    public bool ShouldSerializeMembers() => Members.Count > 0;
-    public bool ShouldSerializeFunders() => Funders.Count > 0;
-    public bool ShouldSerializeTopics() => Topics.Count > 0;
-}
-
-public sealed class ResearchProject() : SchemaProject("ResearchProject") { }
 
 public sealed class PublicEvent : SchemaEvent {
     [JsonProperty("location")] public new List<ILocation> Location { get; } = [];

@@ -8,4 +8,8 @@ public class SchemaKeywordList : List<IKeyword> {
         base.Add(new SchemaText { Value = value });
     }
 
+    public void AddRange(IEnumerable<string> values) {
+        foreach (string value in values) Add(value);
+    }
+
 }

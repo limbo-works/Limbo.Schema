@@ -10,4 +10,4 @@ public sealed class SiteResearchOrganization() : SiteOrganization("ResearchOrgan
 
 public sealed class SchemaSiteNavigationElement() : SchemaCreativeWork("SiteNavigationElement") { }
 
-public sealed class SchemaScholarlyArticle() : SchemaArticle("ScholarlyArticle") { }
+public sealed class SiteScholarlyArticle() : SchemaArticle("ScholarlyArticle") { }

@@ -1,9 +1,14 @@
 ﻿using Limbo.Schema.Models.Authors;
+using Limbo.Schema.Models.Keywords;
 using Newtonsoft.Json;
 
 namespace Limbo.Schema.Models.Organizations;
 
-public class SchemaProject : SchemaOrganization {
+/// <summary>
+/// An enterprise (potentially individual but typically collaborative), planned to achieve a particular aim.
+/// </summary>
+/// <see href="https://schema.org/Project"/>
+public class SchemaProject : SchemaOrganization, IHasKeywords {
 
     public new const string Type = "Project";
 
@@ -13,8 +18,8 @@ public class SchemaProject : SchemaOrganization {
     [JsonProperty("member")]
     public SchemaAuthorList Members { get; set; } = [];
 
-    [JsonProperty("contributor")]
-    public SchemaAuthorList Contributors { get; set; } = [];
+    [JsonProperty("keywords")]
+    public SchemaKeywordList Keywords { get; set; } = [];
 
     public SchemaProject() : this(Type) { }
 
@@ -24,7 +29,7 @@ public class SchemaProject : SchemaOrganization {
 
     public bool ShouldSerializeMembers() => ShouldSerialize(Members);
 
-    public bool ShouldSerializeContributors() => ShouldSerialize(Contributors);
+    public bool ShouldSerializeKeywords() => ShouldSerialize(Keywords);
 
     public static new SchemaProject Create() => new();
 
