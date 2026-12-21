@@ -1,13 +1,15 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 using Limbo.Schema.Models.Addresses;
 using Limbo.Schema.Models.Keywords;
+using Limbo.Schema.Models.Media;
 
 namespace Limbo.Schema.Models;
 
-/// <see>
-///     <cref>https://schema.org/URL</cref>
-/// </see>
-public class SchemaUrl : SchemaDataType, IAddress, IKeyword, IPartOf, ITarget, IMainEntity {
+/// <summary>
+/// A URL value, written as a plain JSON string.
+/// </summary>
+/// <see href="https://schema.org/URL"/>
+public class SchemaUrl : SchemaDataType, IAddress, IKeyword, IPartOf, ITarget, IMainEntity, IImage, ITopic, IDefinedTermSet, IItem {
 
     public SchemaUrl() { }
 

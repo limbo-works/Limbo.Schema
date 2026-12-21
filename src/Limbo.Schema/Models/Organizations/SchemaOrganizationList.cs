@@ -18,4 +18,6 @@ public class SchemaOrganizationList : SchemaList<IOrganization> {
 
     public static implicit operator SchemaOrganizationList(SchemaOrganization item) => new(item);
 
+    public static implicit operator SchemaOrganizationList(SchemaReference item) => new(item);
+
 }

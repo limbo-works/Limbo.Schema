@@ -3,8 +3,10 @@
 namespace Limbo.Schema.Models.Actions;
 
 /// <summary>
-/// Class representing a list of <see cref="SchemaAction"/> objects.
+/// A list of actions, e.g. for <c>potentialAction</c>. A single action is written as an object rather than an array.
 /// </summary>
+/// <see cref="SchemaAction"/>
+/// <see href="https://schema.org/potentialAction"/>
 public class SchemaActionList : SchemaList<SchemaAction> {
 
     /// <summary>

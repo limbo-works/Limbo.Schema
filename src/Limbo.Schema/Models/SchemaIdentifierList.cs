@@ -2,6 +2,12 @@
 
 namespace Limbo.Schema.Models;
 
+/// <summary>
+/// A list of identifiers for the <c>identifier</c> property. A single identifier is written as a value rather than an
+/// array.
+/// </summary>
+/// <see cref="SchemaIdentifier"/>
+/// <see href="https://schema.org/identifier"/>
 public class SchemaIdentifierList : SchemaList<SchemaIdentifier> {
 
     public SchemaIdentifierList() { }

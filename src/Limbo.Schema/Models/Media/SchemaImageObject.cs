@@ -6,7 +6,7 @@ namespace Limbo.Schema.Models.Media;
 /// Class representing an image object.
 /// </summary>
 /// <see href="https://schema.org/ImageObject"/>
-public class SchemaImageObject : SchemaMediaObject {
+public class SchemaImageObject : SchemaMediaObject, IImage {
 
     public new const string Type = "ImageObject";
 

@@ -5,9 +5,7 @@ namespace Limbo.Schema.Models.Addresses;
 /// <summary>
 /// The mailing address.
 /// </summary>
-/// <see>
-///     <cref>https://schema.org/PostalAddress</cref>
-/// </see>
+/// <see href="https://schema.org/PostalAddress"/>
 public class SchemaPostalAddress : SchemaContactPoint, IAddress, ILocation {
 
     [JsonProperty("streetAddress", NullValueHandling = NullValueHandling.Ignore)]

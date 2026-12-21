@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Limbo.Schema.Json;
 using Limbo.Schema.Models.Addresses;
+using Limbo.Schema.Models.Media;
 using Limbo.Schema.Models.Organizations;
 using Limbo.Schema.Models.Places;
 using Newtonsoft.Json;
@@ -18,8 +19,30 @@ public class SchemaLocalBusiness : SchemaThing, IOrganization, IPlaceProperties 
 
     #region Properties
 
+    /// <summary>
+    /// The logo, as an <see cref="SchemaImageObject"/> or a <see cref="SchemaUrl"/>.
+    /// </summary>
+    /// <see href="https://schema.org/logo"/>
     [JsonProperty("logo", NullValueHandling = NullValueHandling.Ignore)]
-    public string? Logo { get; set; }
+    public IImage? Logo { get; set; }
+
+    [JsonProperty("telephone", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Telephone { get; set; }
+
+    [JsonProperty("email", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Email { get; set; }
+
+    /// <see href="https://schema.org/areaServed"/>
+    [JsonProperty("areaServed", NullValueHandling = NullValueHandling.Ignore)]
+    public IAreaServed? AreaServed { get; set; }
+
+    /// <see href="https://schema.org/knowsAbout"/>
+    [JsonProperty("knowsAbout")]
+    public SchemaTopicList KnowsAbout { get; set; } = [];
+
+    /// <see href="https://schema.org/openingHoursSpecification"/>
+    [JsonProperty("openingHoursSpecification")]
+    public List<SchemaOpeningHoursSpecification> OpeningHoursSpecifications { get; set; } = [];
 
     [JsonProperty("contactPoint")]
     public List<SchemaContactPoint> ContactPoints { get; set; } = [];
@@ -47,6 +70,26 @@ public class SchemaLocalBusiness : SchemaThing, IOrganization, IPlaceProperties 
     public SchemaLocalBusiness() : base(Type) { }
 
     public SchemaLocalBusiness(string type) : base(type) { }
+
+    #endregion
+
+    #region Member methods
+
+    public bool ShouldSerializeKnowsAbout() => ShouldSerialize(KnowsAbout);
+
+    public bool ShouldSerializeOpeningHoursSpecifications() => ShouldSerialize(OpeningHoursSpecifications);
+
+    public bool ShouldSerializeContactPoints() => ShouldSerialize(ContactPoints);
+
+    public bool ShouldSerializeParentOrganizations() => ShouldSerialize(ParentOrganizations);
+
+    public bool ShouldSerializeSubOrganizations() => ShouldSerialize(SubOrganizations);
+
+    public bool ShouldSerializeDepartments() => ShouldSerialize(Departments);
+
+    public bool ShouldSerializeAddresses() => ShouldSerialize(Addresses);
+
+    public bool ShouldSerializeContainsPlaces() => ShouldSerialize(ContainsPlaces);
 
     #endregion
 

@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using Limbo.Schema.Json;
 using Limbo.Schema.Models.Addresses;
+using Limbo.Schema.Models.Media;
 using Newtonsoft.Json;
 
 namespace Limbo.Schema.Models.Organizations;
@@ -15,8 +16,26 @@ public class SchemaOrganization : SchemaThing, IOrganization {
 
     #region Properties
 
+    /// <summary>
+    /// The logo, as an <see cref="SchemaImageObject"/> or a <see cref="SchemaUrl"/>.
+    /// </summary>
+    /// <see href="https://schema.org/logo"/>
     [JsonProperty("logo", NullValueHandling = NullValueHandling.Ignore)]
-    public string? Logo { get; set; }
+    public IImage? Logo { get; set; }
+
+    [JsonProperty("telephone", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Telephone { get; set; }
+
+    [JsonProperty("email", NullValueHandling = NullValueHandling.Ignore)]
+    public string? Email { get; set; }
+
+    /// <see href="https://schema.org/areaServed"/>
+    [JsonProperty("areaServed", NullValueHandling = NullValueHandling.Ignore)]
+    public IAreaServed? AreaServed { get; set; }
+
+    /// <see href="https://schema.org/knowsAbout"/>
+    [JsonProperty("knowsAbout")]
+    public SchemaTopicList KnowsAbout { get; set; } = [];
 
     [JsonConverter(typeof(SchemaJsonConverter))]
     [JsonProperty("address")]
@@ -48,6 +67,8 @@ public class SchemaOrganization : SchemaThing, IOrganization {
     #region Member methods
 
     public bool ShouldSerializeAddresses() => ShouldSerialize(Addresses);
+
+    public bool ShouldSerializeKnowsAbout() => ShouldSerialize(KnowsAbout);
 
     public bool ShouldSerializeContactPoints() {
         return ContactPoints.Count > 0;

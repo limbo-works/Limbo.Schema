@@ -4,6 +4,12 @@ using Limbo.Schema.Models.People;
 
 namespace Limbo.Schema.Models.Authors;
 
+/// <summary>
+/// A list of people or organizations, used for <c>author</c>, <c>contributor</c> and similar properties. A single entry
+/// is written as a value rather than an array.
+/// </summary>
+/// <see cref="IAuthor"/>
+/// <see href="https://schema.org/author"/>
 public class SchemaAuthorList : SchemaList<IAuthor> {
 
     public SchemaAuthorList() { }
