@@ -52,6 +52,20 @@ public class SchemaCreativeWork : SchemaThing, IPartOf, IHasKeywords, IMainEntit
     [JsonProperty("isPartOf")]
     public SchemaList<IPartOf> IsPartOf { get; set; } = [];
 
+    /// <summary>
+    /// The subject matter of the content.
+    /// </summary>
+    /// <see href="https://schema.org/about"/>
+    [JsonProperty("about")]
+    public SchemaList<IThing> About { get; set; } = [];
+
+    /// <summary>
+    /// Indicates an item that is part of this item (e.g. the navigation elements of a website).
+    /// </summary>
+    /// <see href="https://schema.org/hasPart"/>
+    [JsonProperty("hasPart")]
+    public SchemaList<IThing> HasPart { get; set; } = [];
+
     #endregion
 
     #region Constructors
@@ -79,6 +93,10 @@ public class SchemaCreativeWork : SchemaThing, IPartOf, IHasKeywords, IMainEntit
     public bool ShouldSerializeIsPartOf() => ShouldSerialize(IsPartOf);
 
     public bool ShouldSerializeKeywords() => ShouldSerialize(Keywords);
+
+    public bool ShouldSerializeAbout() => ShouldSerialize(About);
+
+    public bool ShouldSerializeHasPart() => ShouldSerialize(HasPart);
 
     #endregion
 

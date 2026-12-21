@@ -26,4 +26,10 @@ public class SchemaOpeningHoursSpecification {
         Closes = closes;
     }
 
+    public SchemaOpeningHoursSpecification(IEnumerable<DayOfWeek> daysOfWeek, string opens, string closes) {
+        DayOfWeek = [.. daysOfWeek];
+        Opens = opens;
+        Closes = closes;
+    }
+
 }

@@ -1,5 +1,6 @@
 using Limbo.Schema.Models.Keywords;
 using Limbo.Schema.Models.Languages;
+using Limbo.Schema.Models.Offers;
 using Newtonsoft.Json;
 
 namespace Limbo.Schema.Models.Events;
@@ -50,15 +51,44 @@ public class SchemaEvent : SchemaThing, IHasKeywords {
     [JsonProperty("keywords")]
     public SchemaKeywordList Keywords { get; set; } = [];
 
+    /// <summary>
+    /// The status of the event, e.g. <see cref="SchemaEventStatusType.EventScheduled"/>.
+    /// </summary>
+    /// <see href="https://schema.org/eventStatus"/>
+    [JsonProperty("eventStatus", NullValueHandling = NullValueHandling.Ignore)]
+    public string? EventStatus { get; set; }
+
+    /// <summary>
+    /// Whether the event happens online, offline or both, e.g. <see cref="SchemaEventAttendanceMode.OfflineEventAttendanceMode"/>.
+    /// </summary>
+    /// <see href="https://schema.org/eventAttendanceMode"/>
+    [JsonProperty("eventAttendanceMode", NullValueHandling = NullValueHandling.Ignore)]
+    public string? EventAttendanceMode { get; set; }
+
+    /// <summary>
+    /// Offers to attend the event, e.g. the ticket price.
+    /// </summary>
+    /// <see href="https://schema.org/offers"/>
+    [JsonProperty("offers")]
+    public SchemaList<SchemaOffer> Offers { get; set; } = [];
+
     #endregion
 
     #region Constructors
 
-    public SchemaEvent() : base("Event") { }
+    public SchemaEvent() : base(Type) { }
+
+    /// <summary>
+    /// Initializes a new instance with the specified schema type.
+    /// </summary>
+    /// <remarks>Intended for use by derived types.</remarks>
+    protected SchemaEvent(string type) : base(type) { }
 
     #endregion
 
     #region Member methods
+
+    public bool ShouldSerializeOffers() => ShouldSerialize(Offers);
 
     public bool ShouldSerializeInLanguages() {
         return InLanguages.Count > 0;

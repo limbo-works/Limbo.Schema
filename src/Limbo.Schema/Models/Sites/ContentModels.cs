@@ -38,9 +38,10 @@ public sealed class PublicationWork(string type) : SchemaCreativeWork(type) {
     [JsonProperty("abstract", NullValueHandling = NullValueHandling.Ignore)] public string? Abstract { get; set; }
     [JsonProperty("genre", NullValueHandling = NullValueHandling.Ignore)] public string? Genre { get; set; }
     [JsonProperty("isbn")] public List<string> Isbn { get; } = [];
-    [JsonProperty("about")] public List<SchemaDefinedTerm> About { get; } = [];
+    // Hides SchemaCreativeWork.About to keep the existing array output and List<SchemaDefinedTerm> API.
+    [JsonProperty("about")] public new List<SchemaDefinedTerm> About { get; } = [];
     [JsonProperty("encoding")] public List<Download> Encodings { get; } = [];
-    public bool ShouldSerializeAbout() => About.Count > 0;
+    public new bool ShouldSerializeAbout() => About.Count > 0;
     public bool ShouldSerializeIsbn() => Isbn.Count > 0;
     public bool ShouldSerializeEncodings() => Encodings.Count > 0;
 }
@@ -57,8 +58,9 @@ public sealed class Journal() : SchemaCreativeWork("Periodical") {
 public sealed class PublicEvent : SchemaEvent {
     [JsonProperty("location")] public new List<ILocation> Location { get; } = [];
     public bool ShouldSerializeLocation() => Location.Count > 0;
-    [JsonProperty("eventStatus", NullValueHandling = NullValueHandling.Ignore)] public string? Status { get; set; }
-    [JsonProperty("eventAttendanceMode", NullValueHandling = NullValueHandling.Ignore)] public string? AttendanceMode { get; set; }
+    // Aliases kept for existing callers; the values are serialized by SchemaEvent.
+    [JsonIgnore] public string? Status { get => EventStatus; set => EventStatus = value; }
+    [JsonIgnore] public string? AttendanceMode { get => EventAttendanceMode; set => EventAttendanceMode = value; }
 }
 
 public sealed class OnlineLocation() : SchemaThing("VirtualLocation"), ILocation { }
