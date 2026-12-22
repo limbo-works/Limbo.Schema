@@ -72,6 +72,20 @@ public class SchemaEvent : SchemaThing, IHasKeywords {
     [JsonProperty("offers")]
     public SchemaList<SchemaOffer> Offers { get; set; } = [];
 
+    /// <summary>
+    /// The total number of people who can attend the event, e.g. the number of seats.
+    /// </summary>
+    /// <see href="https://schema.org/maximumAttendeeCapacity"/>
+    [JsonProperty("maximumAttendeeCapacity", NullValueHandling = NullValueHandling.Ignore)]
+    public int? MaximumAttendeeCapacity { get; set; }
+
+    /// <summary>
+    /// The number of attendee places that are still available.
+    /// </summary>
+    /// <see href="https://schema.org/remainingAttendeeCapacity"/>
+    [JsonProperty("remainingAttendeeCapacity", NullValueHandling = NullValueHandling.Ignore)]
+    public int? RemainingAttendeeCapacity { get; set; }
+
     #endregion
 
     #region Constructors

@@ -6,16 +6,12 @@ using Newtonsoft.Json;
 namespace Limbo.Schema.Models.Sites;
 
 /// <summary>
-/// An organization with the site-specific extras <c>taxID</c> and <c>location</c>. Logo, telephone and email are
+/// An organization with the site-specific extra <c>location</c>. Logo, telephone, email and <c>taxID</c> are
 /// inherited from <see cref="SchemaOrganization"/>.
 /// </summary>
 /// <see href="https://schema.org/Organization"/>
-/// <see href="https://schema.org/taxID"/>
 public class SiteOrganization : SchemaOrganization {
     public SiteOrganization(string type = "Organization") : base(type) { }
-
-    [JsonProperty("taxID", NullValueHandling = NullValueHandling.Ignore)]
-    public string? TaxId { get; set; }
 
     [JsonProperty("location")]
     public SchemaPlaceList Locations { get; } = new();

@@ -6,6 +6,10 @@
 /// <see href="https://schema.org/AdministrativeArea"/>
 public class SchemaAdministrativeArea : SchemaPlace {
 
-    public SchemaAdministrativeArea() : base("AdministrativeArea") { }
+    public new const string Type = "AdministrativeArea";
+
+    public SchemaAdministrativeArea() : base(Type) { }
+
+    protected SchemaAdministrativeArea(string type) : base(type) { }
 
 }

@@ -23,6 +23,27 @@ public class SchemaOrganization : SchemaThing, IOrganization {
     [JsonProperty("logo", NullValueHandling = NullValueHandling.Ignore)]
     public IImage? Logo { get; set; }
 
+    /// <summary>
+    /// The official name of the organization, e.g. the registered company name.
+    /// </summary>
+    /// <see href="https://schema.org/legalName"/>
+    [JsonProperty("legalName", NullValueHandling = NullValueHandling.Ignore)]
+    public string? LegalName { get; set; }
+
+    /// <summary>
+    /// The value-added tax ID, e.g. <c>DK12345678</c> for a Danish CVR number.
+    /// </summary>
+    /// <see href="https://schema.org/vatID"/>
+    [JsonProperty("vatID", NullValueHandling = NullValueHandling.Ignore)]
+    public string? VatId { get; set; }
+
+    /// <summary>
+    /// The tax or fiscal ID, e.g. a Danish CVR number.
+    /// </summary>
+    /// <see href="https://schema.org/taxID"/>
+    [JsonProperty("taxID", NullValueHandling = NullValueHandling.Ignore)]
+    public string? TaxId { get; set; }
+
     [JsonProperty("telephone", NullValueHandling = NullValueHandling.Ignore)]
     public string? Telephone { get; set; }
 

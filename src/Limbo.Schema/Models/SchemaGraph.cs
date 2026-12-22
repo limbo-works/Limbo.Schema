@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace Limbo.Schema.Models;
 
@@ -10,7 +11,31 @@ namespace Limbo.Schema.Models;
 /// <see href="https://schema.org/docs/datamodel.html"/>
 public class SchemaGraph : SchemaObject {
 
+    /// <summary>
+    /// The JSON-LD context, <c>https://schema.org</c>.
+    /// </summary>
+    [JsonProperty("@context", Order = -1)]
+    public string Context => "https://schema.org";
+
     [JsonProperty("@graph")]
     public List<SchemaThing> Items { get; } = [];
+
+    public SchemaGraph() { }
+
+    public SchemaGraph(IEnumerable<SchemaThing> items) {
+        Items.AddRange(items);
+    }
+
+    /// <summary>
+    /// Returns the graph as JSON for the inner HTML of a <c>&lt;script type="application/ld+json"&gt;</c> element.
+    /// Every <c>&lt;</c> is written as <c>\u003c</c>, so text in the graph can't close the script element early (e.g.
+    /// <c>&lt;/script&gt;</c>) or open an HTML comment. In JSON, <c>&lt;</c> can only occur inside string values, where
+    /// <c>\u003c</c> is the same character, so the JSON stays valid. Other characters, such as <c>&amp;</c> in URLs,
+    /// are written as they are.
+    /// </summary>
+    /// <param name="formatting">The formatting of the JSON.</param>
+    public string GetInnerHtml(Formatting formatting = Formatting.Indented) {
+        return JObject.FromObject(this).ToString(formatting).Replace("<", "\\u003c");
+    }
 
 }

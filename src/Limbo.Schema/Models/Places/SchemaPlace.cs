@@ -17,6 +17,13 @@ public class SchemaPlace : SchemaThing, IPlace {
     [JsonProperty("containsPlace")]
     public SchemaPlaceList ContainsPlaces { get; set; } = [];
 
+    /// <summary>
+    /// The geographic coordinates of the place.
+    /// </summary>
+    /// <see href="https://schema.org/geo"/>
+    [JsonProperty("geo", NullValueHandling = NullValueHandling.Ignore)]
+    public SchemaGeoCoordinates? Geo { get; set; }
+
     #endregion
 
     #region Constructors

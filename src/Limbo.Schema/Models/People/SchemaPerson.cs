@@ -12,6 +12,20 @@ public class SchemaPerson : SchemaThing, IAuthor {
 
     public new const string Type = "Person";
 
+    /// <summary>
+    /// The given name (first name) of the person.
+    /// </summary>
+    /// <see href="https://schema.org/givenName"/>
+    [JsonProperty("givenName", NullValueHandling = NullValueHandling.Ignore)]
+    public string? GivenName { get; set; }
+
+    /// <summary>
+    /// The family name (last name) of the person.
+    /// </summary>
+    /// <see href="https://schema.org/familyName"/>
+    [JsonProperty("familyName", NullValueHandling = NullValueHandling.Ignore)]
+    public string? FamilyName { get; set; }
+
     [JsonProperty("jobTitle", NullValueHandling = NullValueHandling.Ignore)]
     public string? JobTitle { get; set; }
 
