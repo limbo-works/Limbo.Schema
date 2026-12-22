@@ -26,6 +26,27 @@ public class SchemaLocalBusiness : SchemaThing, IOrganization, IPlaceProperties 
     [JsonProperty("logo", NullValueHandling = NullValueHandling.Ignore)]
     public IImage? Logo { get; set; }
 
+    /// <summary>
+    /// The official name of the business, e.g. the registered company name.
+    /// </summary>
+    /// <see href="https://schema.org/legalName"/>
+    [JsonProperty("legalName", NullValueHandling = NullValueHandling.Ignore)]
+    public string? LegalName { get; set; }
+
+    /// <summary>
+    /// The value-added tax ID, e.g. <c>DK12345678</c> for a Danish CVR number.
+    /// </summary>
+    /// <see href="https://schema.org/vatID"/>
+    [JsonProperty("vatID", NullValueHandling = NullValueHandling.Ignore)]
+    public string? VatId { get; set; }
+
+    /// <summary>
+    /// The tax or fiscal ID, e.g. a Danish CVR number.
+    /// </summary>
+    /// <see href="https://schema.org/taxID"/>
+    [JsonProperty("taxID", NullValueHandling = NullValueHandling.Ignore)]
+    public string? TaxId { get; set; }
+
     [JsonProperty("telephone", NullValueHandling = NullValueHandling.Ignore)]
     public string? Telephone { get; set; }
 
@@ -39,6 +60,13 @@ public class SchemaLocalBusiness : SchemaThing, IOrganization, IPlaceProperties 
     /// <see href="https://schema.org/knowsAbout"/>
     [JsonProperty("knowsAbout")]
     public SchemaTopicList KnowsAbout { get; set; } = [];
+
+    /// <summary>
+    /// The geographic coordinates of the business.
+    /// </summary>
+    /// <see href="https://schema.org/geo"/>
+    [JsonProperty("geo", NullValueHandling = NullValueHandling.Ignore)]
+    public SchemaGeoCoordinates? Geo { get; set; }
 
     /// <see href="https://schema.org/openingHoursSpecification"/>
     [JsonProperty("openingHoursSpecification")]

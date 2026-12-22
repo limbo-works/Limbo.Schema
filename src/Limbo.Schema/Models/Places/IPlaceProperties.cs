@@ -15,4 +15,8 @@ public interface IPlaceProperties : IPlace {
     [JsonProperty("containsPlace")]
     SchemaPlaceList ContainsPlaces { get; }
 
+    /// <see href="https://schema.org/geo"/>
+    [JsonProperty("geo", NullValueHandling = NullValueHandling.Ignore)]
+    SchemaGeoCoordinates? Geo { get; set; }
+
 }

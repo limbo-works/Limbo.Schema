@@ -32,6 +32,20 @@ public class SchemaOffer : SchemaThing, IItemListElement {
     public string? Availability { get; set; }
 
     /// <summary>
+    /// When the offer becomes valid, e.g. when tickets go on sale.
+    /// </summary>
+    /// <see href="https://schema.org/validFrom"/>
+    [JsonProperty("validFrom", NullValueHandling = NullValueHandling.Ignore)]
+    public IDate? ValidFrom { get; set; }
+
+    /// <summary>
+    /// When the offer stops being valid, e.g. the signup deadline of an event.
+    /// </summary>
+    /// <see href="https://schema.org/validThrough"/>
+    [JsonProperty("validThrough", NullValueHandling = NullValueHandling.Ignore)]
+    public IDate? ValidThrough { get; set; }
+
+    /// <summary>
     /// The item being offered, e.g. a <see cref="Services.SchemaService"/>.
     /// </summary>
     /// <see href="https://schema.org/itemOffered"/>
