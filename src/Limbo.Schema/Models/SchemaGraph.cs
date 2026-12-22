@@ -17,11 +17,21 @@ public class SchemaGraph : SchemaObject {
     [JsonProperty("@context", Order = -1)]
     public string Context => "https://schema.org";
 
+    /// <summary>
+    /// The top-level entities of the graph.
+    /// </summary>
     [JsonProperty("@graph")]
     public List<SchemaThing> Items { get; } = [];
 
+    /// <summary>
+    /// Initializes a new, empty graph.
+    /// </summary>
     public SchemaGraph() { }
 
+    /// <summary>
+    /// Initializes a new graph with the specified entities.
+    /// </summary>
+    /// <param name="items">The top-level entities of the graph.</param>
     public SchemaGraph(IEnumerable<SchemaThing> items) {
         Items.AddRange(items);
     }
