@@ -35,7 +35,25 @@ public class SchemaGraph : SchemaObject {
     /// </summary>
     /// <param name="formatting">The formatting of the JSON.</param>
     public string GetInnerHtml(Formatting formatting = Formatting.Indented) {
-        return JObject.FromObject(this).ToString(formatting).Replace("<", "\\u003c");
+        return GetInnerHtml(ToJson(), formatting);
+    }
+
+    /// <summary>
+    /// Returns the graph as a <see cref="JObject"/>, e.g. to adjust it before writing it with
+    /// <see cref="GetInnerHtml(JToken, Formatting)"/>.
+    /// </summary>
+    public JObject ToJson() {
+        return JObject.FromObject(this);
+    }
+
+    /// <summary>
+    /// Returns <paramref name="json"/> for the inner HTML of a <c>&lt;script type="application/ld+json"&gt;</c>
+    /// element, with every <c>&lt;</c> written as <c>\u003c</c>, as in <see cref="GetInnerHtml(Formatting)"/>.
+    /// </summary>
+    /// <param name="json">The JSON-LD, e.g. from <see cref="ToJson"/>.</param>
+    /// <param name="formatting">The formatting of the JSON.</param>
+    public static string GetInnerHtml(JToken json, Formatting formatting = Formatting.Indented) {
+        return json.ToString(formatting).Replace("<", "\\u003c");
     }
 
 }
